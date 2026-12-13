@@ -1,0 +1,30 @@
+name: Build MIDClear (Windows VST3)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --target MIDClear_VST3 --parallel
+
+      - name: Collect plugin
+        shell: bash
+        run: |
+          mkdir out
+          cp -r "build/MIDClear_artefacts/Release/VST3/MIDClear.vst3" out/
+          cp LICENSE NOTICE.txt out/
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: MIDClear-VST3-Windows
+          path: out
