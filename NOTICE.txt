@@ -1,0 +1,25 @@
+MIDClear - third-party software and licences
+=============================================
+
+MIDClear is free software, released under the GNU General Public License v3 (see LICENSE).
+It is built with the JUCE framework under JUCE's GPLv3 licence option, so the complete source code
+must be made available to anyone who receives the plugin - publishing it on GitHub does that.
+
+JUCE  (https://juce.com)
+  GPLv3 option of the JUCE licence. Downloaded at build time by CMake (FetchContent), not included here.
+
+RNNoise  (https://github.com/xiph/rnnoise), release v0.1.1 - third_party/rnnoise/
+  Copyright (c) 2017, Mozilla
+  Copyright (c) 2007-2017, Jean-Marc Valin
+  Copyright (c) 2005-2017, Xiph.Org Foundation
+  Copyright (c) 2003-2004, Mark Borgerding
+  BSD 3-Clause licence - the full text is in third_party/rnnoise/COPYING.
+
+  Modified for MIDClear. The changes are marked "MIDClear addition" in src/denoise.c and include/rnnoise.h:
+    - rnnoise_process_frame_ex(): a strength control for how hard the network's gains are applied;
+    - rnnoise_process_stereo(): one set of gains (from the mid signal) applied to both channels;
+    - rnnoise_reset(): reset without allocating, optionally keeping the network's learned state.
+  Only the files needed to run the network are included; the training tools, demos and the
+  file-based model loader are left out. The model weights (src/rnn_data.c) are the unmodified RNNoise v0.1.1 model.
+
+RNNoise is trained on speech. MIDClear is not affiliated with, or derived from, any commercial noise-reduction product.
